@@ -1,0 +1,25 @@
+- name: Configure Web Servers
+  hosts: prod
+  become: yes
+  vars_files: 
+    - vault.yaml1
+  tasks:
+    - name: update
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: latest
+
+    - name: Ensure Nginx is running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: y
+
+    - name: Copy custom index.html
+      ansible.builtin.copy:
+        src: index.html
+        dest: /var/www/html/index.html
